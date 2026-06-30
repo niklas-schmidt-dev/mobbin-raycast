@@ -1,4 +1,5 @@
 import { Action, ActionPanel, Grid, Icon, showToast, Toast } from "@raycast/api";
+import { showFailureToast } from "@raycast/utils";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SetupView } from "./SetupView";
 import { MobbinActions } from "./MobbinActions";
@@ -151,9 +152,8 @@ export function SearchView({ initialSearchText = "", navigationTitle = "Search M
       setState((previous) => ({ ...previous, error: undefined }));
       setExcludedIds((current) => [...current]);
     } catch (error) {
-      toast.style = Toast.Style.Failure;
-      toast.title = "OAuth connection failed";
-      toast.message = getErrorMessage(error);
+      await toast.hide();
+      await showFailureToast(error, { title: "OAuth connection failed" });
     }
   }
 

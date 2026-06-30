@@ -40,13 +40,17 @@ export async function appendDebugLog(event: string, data?: Record<string, unknow
     ...(sanitized ? { data: sanitized } : {}),
   };
 
-  console.log(`[Mobbin] ${event}`, entry.data ?? {});
+  if (environment.isDevelopment) {
+    console.info(`[Mobbin] ${event}`, entry.data ?? {});
+  }
 
   try {
     const previous = parseJson<DebugLogEntry[]>(await LocalStorage.getItem<string>(DEBUG_LOG_KEY), []);
     await LocalStorage.setItem(DEBUG_LOG_KEY, JSON.stringify([...previous, entry].slice(-MAX_LOG_ENTRIES)));
   } catch (error) {
-    console.log("[Mobbin] failed to persist debug log", error);
+    if (environment.isDevelopment) {
+      console.error("[Mobbin] failed to persist debug log", error);
+    }
   }
 }
 

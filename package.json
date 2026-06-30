@@ -1,10 +1,10 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "mobbin",
-  "title": "Mobbin",
+  "title": "Mobbin Search",
   "description": "Search Mobbin screens and copy design references from Raycast.",
   "icon": "icon.png",
-  "author": "niklas",
+  "author": "noss",
   "license": "MIT",
   "categories": ["Design Tools", "Developer Tools"],
   "platforms": ["macOS"],

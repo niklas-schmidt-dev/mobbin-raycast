@@ -2,6 +2,8 @@
 
 Search [Mobbin](https://mobbin.com) UI screens with natural language and copy design references — without leaving Raycast.
 
+> **Unofficial extension.** Community-built and not affiliated with, endorsed by, or operated by Mobbin. "Mobbin" and the Mobbin logo are trademarks of their respective owner. You use it with your own Mobbin account / API key.
+
 ![Searching "Login Screen" in the Mobbin Raycast extension, showing iOS results from Snapchat, Discord, Twitch, and DoorDash](./media/search.png)
 
 ## Features

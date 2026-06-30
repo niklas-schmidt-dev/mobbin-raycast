@@ -1,10 +1,10 @@
 import { Action, ActionPanel, Clipboard, Detail, Icon, openExtensionPreferences, showToast, Toast } from "@raycast/api";
+import { showFailureToast } from "@raycast/utils";
 import { useCallback, useEffect, useState } from "react";
 import { MOBBIN_ICON } from "./lib/assets";
 import { connectMobbinOAuth } from "./lib/oauth-connect";
 import { clearMobbinOAuthState, getMobbinOAuthStatus } from "./lib/oauth-provider";
 import { getPreferences, hasApiKey } from "./lib/preferences";
-import { getErrorMessage } from "./lib/errors";
 import { appendDebugLog, clearDebugLogs, getDebugLogText } from "./lib/debug-log";
 
 type OAuthStatus = Awaited<ReturnType<typeof getMobbinOAuthStatus>>;
@@ -32,9 +32,8 @@ export default function Command() {
       toast.style = Toast.Style.Success;
       toast.title = "Mobbin OAuth connected";
     } catch (error) {
-      toast.style = Toast.Style.Failure;
-      toast.title = "OAuth connection failed";
-      toast.message = getErrorMessage(error);
+      await toast.hide();
+      await showFailureToast(error, { title: "OAuth connection failed" });
     } finally {
       await refresh();
     }

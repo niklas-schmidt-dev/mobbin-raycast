@@ -1,7 +1,7 @@
 import { Action, Clipboard, Icon, showToast, Toast } from "@raycast/api";
+import { showFailureToast } from "@raycast/utils";
 import { useState } from "react";
 import { copyScreenImageFile, downloadScreenImage, pasteScreenImageFile } from "../lib/image-cache";
-import { getErrorMessage } from "../lib/errors";
 import { toggleFavorite } from "../lib/storage";
 import type { Screen } from "../lib/types";
 
@@ -44,9 +44,8 @@ export function MobbinActions({ screen, isFavorite, onFavoriteChange, onExclude,
       toast.style = Toast.Style.Success;
       toast.title = action === "paste" ? "Pasted image" : action === "copy" ? "Copied image file" : "Downloaded image";
     } catch (error) {
-      toast.style = Toast.Style.Failure;
-      toast.title = "Image action failed";
-      toast.message = getErrorMessage(error);
+      await toast.hide();
+      await showFailureToast(error, { title: "Image action failed" });
     } finally {
       setIsDownloading(false);
     }
