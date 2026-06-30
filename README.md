@@ -2,6 +2,8 @@
 
 Search [Mobbin](https://mobbin.com) UI screens with natural language and copy design references — without leaving Raycast.
 
+![Searching "Login Screen" in the Mobbin Raycast extension, showing iOS results from Snapchat, Discord, Twitch, and DoorDash](./media/search.png)
+
 ## Features
 
 - **Natural-language search** over Mobbin screens for iOS and Web.
